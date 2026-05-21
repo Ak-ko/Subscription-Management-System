@@ -19,7 +19,7 @@ test('users can authenticate using their username', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('dashboard', absolute: false));
+        ->assertRedirect(route('subscriptions.index', absolute: false));
 
     $this->assertAuthenticated();
 });
@@ -34,7 +34,7 @@ test('users can authenticate using their email', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('dashboard', absolute: false));
+        ->assertRedirect(route('subscriptions.index', absolute: false));
 
     $this->assertAuthenticated();
 });

@@ -24,6 +24,8 @@ class Security extends Component
 
     public string $password_confirmation = '';
 
+    public string $passkeyName = '';
+
     #[Locked]
     public bool $canManagePasskeys;
 

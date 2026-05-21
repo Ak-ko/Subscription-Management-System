@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('platform_id')->constrained()->cascadeOnDelete();
             $table->decimal('paid_amount', 12, 2);
-            $table->string('currency', 3);
+            $table->string('currency', 3)->default('MYR');
             $table->timestamp('subscribed_at');
             $table->timestamp('next_subscribed_at')->nullable();
             $table->string('attachment')->nullable();

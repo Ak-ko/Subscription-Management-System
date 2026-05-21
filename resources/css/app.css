@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import '../../vendor/livewire/flux/dist/flux.css';
+@import "tailwindcss";
+@import "../../vendor/livewire/flux/dist/flux.css";
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -9,7 +9,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
 
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
@@ -37,7 +40,6 @@
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
@@ -47,20 +49,137 @@
     }
 }
 
+@layer components {
+    .page-enter {
+        animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ui-panel {
+        @apply rounded-2xl border border-zinc-200/90 bg-white shadow-sm shadow-zinc-300/20 transition-shadow duration-300 ease-out dark:border-zinc-700/90 dark:bg-zinc-900 dark:shadow-none;
+    }
+
+    .ui-panel:hover {
+        @apply shadow-md shadow-zinc-300/25 dark:shadow-none;
+    }
+
+    .ui-panel-header {
+        @apply flex items-center justify-between gap-3 border-b border-zinc-100 px-6 py-5 dark:border-zinc-800;
+    }
+
+    .ui-panel-body {
+        @apply p-5 lg:p-6;
+    }
+
+    .ui-stat-card {
+        @apply relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md dark:border-zinc-700/90 dark:bg-zinc-900 dark:hover:border-indigo-500/30;
+    }
+
+    .ui-file-zone {
+        @apply rounded-xl border border-dashed border-zinc-300 bg-zinc-50/80 p-4 transition-all duration-200 ease-out hover:border-indigo-400 hover:bg-indigo-50/50 dark:border-zinc-600 dark:bg-zinc-800/40 dark:hover:border-indigo-500/50 dark:hover:bg-indigo-500/5;
+    }
+
+    .ui-file-input {
+        @apply mt-2 block w-full cursor-pointer text-sm text-zinc-600 transition-opacity duration-200 file:me-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-4 file:py-2 file:text-sm file:font-medium file:text-zinc-800 file:shadow-sm file:transition-colors file:duration-200 hover:file:bg-indigo-50 dark:text-zinc-400 dark:file:bg-zinc-700 dark:file:text-zinc-200 dark:hover:file:bg-zinc-600;
+    }
+
+    .ui-modal-section {
+        @apply space-y-5;
+    }
+
+    .ui-modal-footer {
+        @apply flex flex-col-reverse gap-2 border-t border-zinc-100 pt-5 sm:flex-row sm:justify-end dark:border-zinc-800;
+    }
+
+    .ui-loading-overlay {
+        @apply flex items-center gap-2 rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 transition-opacity duration-300 dark:bg-indigo-500/10 dark:text-indigo-300;
+    }
+
+    .ui-table-container {
+        @apply px-4 pt-2 pb-1 sm:px-6 lg:px-8;
+    }
+
+    .ui-table-container [data-flux-cell],
+    .ui-table-container [data-flux-column] {
+        @apply !px-5 !py-4;
+    }
+
+    .ui-table-container [data-flux-column] {
+        @apply !py-3.5;
+    }
+
+    .ui-table-container tr [data-flux-cell]:first-child,
+    .ui-table-container tr [data-flux-column]:first-child {
+        @apply !ps-6;
+    }
+
+    .ui-table-container tr [data-flux-cell]:last-child,
+    .ui-table-container tr [data-flux-column]:last-child {
+        @apply !pe-6;
+    }
+
+    .ui-table-container [data-flux-row] {
+        @apply transition-colors duration-200;
+    }
+
+    .ui-table-container [data-flux-row]:hover [data-flux-cell] {
+        @apply bg-zinc-50/80 dark:bg-zinc-800/40;
+    }
+
+    .ui-table-pagination {
+        @apply shrink-0 border-t border-zinc-100 px-4 py-4 sm:px-6 lg:px-8 dark:border-zinc-800;
+    }
+
+    .theme-toggle {
+        @apply shrink-0;
+    }
+
+    .ui-card-list {
+        @apply divide-y divide-zinc-100 dark:divide-zinc-800;
+    }
+
+    .ui-card-list-item {
+        @apply p-4 transition-colors duration-200 sm:p-5;
+    }
+
+    .ui-card-list-item:hover {
+        @apply bg-zinc-50/80 dark:bg-zinc-800/30;
+    }
+
+    .ui-card-list-empty {
+        @apply p-6 sm:p-8;
+    }
+
+    .ui-card-list-pagination {
+        @apply shrink-0 border-t border-zinc-100 px-4 py-4 sm:px-6 dark:border-zinc-800;
+    }
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 [data-flux-field]:not(ui-radio, ui-checkbox) {
     @apply grid gap-2;
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],
 textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
-    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+    @apply outline-hidden ring-2 ring-indigo-500/40 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900;
 }
 
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
+[data-flux-sidebar-item][data-current] {
+    @apply bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300;
+}

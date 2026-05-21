@@ -46,12 +46,16 @@ class FortifyServiceProvider extends ServiceProvider
     private function configureAuthentication(): void
     {
         Fortify::authenticateUsing(function (Request $request): ?User {
-            $login = $request->input(Fortify::username());
+            $login = Str::lower(trim((string) $request->input(Fortify::username())));
+
+            if ($login === '') {
+                return null;
+            }
 
             $user = User::query()
                 ->where(fn ($query) => $query
-                    ->where('email', $login)
-                    ->orWhere('username', $login))
+                    ->whereRaw('LOWER(email) = ?', [$login])
+                    ->orWhereRaw('LOWER(username) = ?', [$login]))
                 ->first();
 
             if ($user && Hash::check($request->password, $user->password)) {
@@ -68,7 +72,7 @@ class FortifyServiceProvider extends ServiceProvider
     private function configureViews(): void
     {
         Fortify::loginView(fn () => view('livewire.auth.login'));
-        Fortify::registerView(fn () => view('livewire.auth.register'));
+        // Fortify::registerView(fn () => view('livewire.auth.register'));
         Fortify::resetPasswordView(fn () => view('livewire.auth.reset-password'));
         Fortify::requestPasswordResetLinkView(fn () => view('livewire.auth.forgot-password'));
     }

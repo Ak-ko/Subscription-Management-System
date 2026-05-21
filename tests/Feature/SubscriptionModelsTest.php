@@ -20,7 +20,7 @@ test('subscription models can be created with relationships', function () {
         'user_id' => $user->id,
         'platform_id' => $platform->id,
         'paid_amount' => 15.99,
-        'currency' => 'USD',
+        'currency' => 'MYR',
         'subscribed_at' => now(),
         'next_subscribed_at' => now()->addMonth(),
         'attachment' => 'invoices/netflix-may.pdf',
@@ -30,7 +30,7 @@ test('subscription models can be created with relationships', function () {
     expect($subscription->user->is($user))->toBeTrue()
         ->and($subscription->platform->is($platform))->toBeTrue()
         ->and($subscription->subscribe_concurrency)->toBe(SubscribeConcurrency::Monthly)
-        ->and($subscription->currency)->toBe('USD')
+        ->and($subscription->currency)->toBe('MYR')
         ->and($subscription->paid_amount)->toBe('15.99')
         ->and($user->subscriptions)->toHaveCount(1)
         ->and($platform->subscriptions)->toHaveCount(1);

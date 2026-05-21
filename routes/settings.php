@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ThemePreferenceController;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Security;
@@ -9,6 +10,8 @@ Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
 
     Route::livewire('settings/profile', Profile::class)->name('profile.edit');
+
+    Route::patch('user/prefer-theme', ThemePreferenceController::class)->name('user.prefer-theme.update');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

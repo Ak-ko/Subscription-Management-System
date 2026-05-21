@@ -24,6 +24,24 @@ test('security settings page can be rendered', function () {
     $response->assertSee('No passkeys yet');
 });
 
+test('passkey name field uses livewire binding', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('security.edit'))
+        ->assertOk()
+        ->assertSee('wire:model.live="passkeyName"', false);
+});
+
+test('passkey registration loads client script via app bundle', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('security.edit'))
+        ->assertOk()
+        ->assertSee('resources/js/app.js', false);
+});
+
 test('security settings page renders without two factor when feature is disabled', function () {
     config(['fortify.features' => []]);
 

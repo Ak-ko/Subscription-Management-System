@@ -73,7 +73,7 @@ return [
     |
     */
 
-    'home' => '/dashboard',
+    'home' => '/subscriptions',
 
     /*
     |--------------------------------------------------------------------------
@@ -160,7 +160,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Features::registration(),
         Features::resetPasswords(),
         Features::passkeys([
             'confirmPassword' => false,
